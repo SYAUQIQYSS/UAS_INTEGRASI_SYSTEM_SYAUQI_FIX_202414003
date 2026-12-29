@@ -1,0 +1,14 @@
+# Environment & Kredensial
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# OS / Editor
+.DS_Store
+.vscode/

@@ -1,0 +1,36 @@
+networks:
+  microservices-net:
+    name: microservices-net
+    external: true
+
+volumes:
+  vol-mcsv-db-donatur:
+    name: vol-mcsv-db-donatur
+
+services:
+  db-donatur:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: img-mcsv-db-donatur:latest
+    container_name: con-mcsv-db-donatur
+    hostname: db-donatur
+    env_file:
+      - .env
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MARIADB_DATABASE}
+      MARIADB_USER: ${MARIADB_USER}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+    ports:
+      - "${HOST_PORT}:3306"
+    volumes:
+      - vol-mcsv-db-donatur:/var/lib/mysql
+      - ./init-scripts/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    networks:
+      - microservices-net
+    healthcheck:
+      test: ["CMD", "healthcheck", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

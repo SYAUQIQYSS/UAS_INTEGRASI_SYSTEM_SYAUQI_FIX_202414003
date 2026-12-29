@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "UAS Integrasi Sistem - REST API Zakat & Infak",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Donatur",
+      "item": [
+        {
+          "name": "Tambah Donatur (POST)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Budi Santoso\",\n  \"no_hp\": \"081234567890\",\n  \"email\": \"budi@email.com\",\n  \"alamat\": \"Jl. Yos Sudarso No. 12, Gombong\"\n}"
+            },
+            "url": {"raw": "http://127.0.0.1:8000/api/donatur", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "8000", "path": ["api", "donatur"]}
+          }
+        },
+        {
+          "name": "List Semua Donatur (GET)",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://127.0.0.1:8000/api/donatur", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "8000", "path": ["api", "donatur"]}
+          }
+        },
+        {
+          "name": "Detail Donatur & Riwayat (GET)",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://127.0.0.1:8000/api/donatur/1", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "8000", "path": ["api", "donatur", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Penerimaan Zakat & Infak",
+      "item": [
+        {
+          "name": "Tambah Penerimaan - Transfer Bank (POST)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_donatur\": 1,\n  \"jenis_dana\": \"ZAKAT_MAAL\",\n  \"metode_pembayaran\": \"TRANSFER_BANK\",\n  \"no_rekening\": \"1234567890\",\n  \"nama_bank\": \"BSI\",\n  \"nominal\": 500000,\n  \"tgl_transaksi\": \"2026-12-29\",\n  \"keterangan\": \"Zakat maal akhir tahun\"\n}"
+            },
+            "url": {"raw": "http://127.0.0.1:8000/api/penerimaan", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "8000", "path": ["api", "penerimaan"]}
+          }
+        },
+        {
+          "name": "List & Filter Penerimaan (GET)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/penerimaan?jenis_dana=ZAKAT_MAAL&tgl_mulai=2026-12-01&tgl_selesai=2026-12-31",
+              "protocol": "http", "host": ["127", "0", "0", "1"], "port": "8000", "path": ["api", "penerimaan"],
+              "query": [
+                {"key": "jenis_dana", "value": "ZAKAT_MAAL"},
+                {"key": "tgl_mulai", "value": "2026-12-01"},
+                {"key": "tgl_selesai", "value": "2026-12-31"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail Transaksi by ID/Ref (GET)",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://127.0.0.1:8000/api/penerimaan/1", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "8000", "path": ["api", "penerimaan", "1"]}
+          }
+        },
+        {
+          "name": "Update Transaksi (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keterangan\": \"Koreksi: Zakat maal desember 2026\"\n}"
+            },
+            "url": {"raw": "http://127.0.0.1:8000/api/penerimaan/1", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "8000", "path": ["api", "penerimaan", "1"]}
+          }
+        },
+        {
+          "name": "Batalkan Transaksi / Soft Delete (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "http://127.0.0.1:8000/api/penerimaan/1", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "8000", "path": ["api", "penerimaan", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Laporan",
+      "item": [
+        {
+          "name": "Ringkasan Penerimaan (GET)",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://127.0.0.1:8000/api/laporan/ringkasan", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "8000", "path": ["api", "laporan", "ringkasan"]}
+          }
+        }
+      ]
+    }
+  ]
+}
